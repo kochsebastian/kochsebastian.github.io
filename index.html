@@ -1,17 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="xDNWUvx6Q5EWK5YYSyKvK8DZTmvXhKsGX203Ll-BFFE">
-  <meta name="description" content="Sebastian Koch — Research Scientist at Google. Research in 3D scene understanding, scene representations, and embodied AI.">
-  <meta name="theme-color" content="#f5f3ed">
-  <title>Sebastian Koch</title>
-  <link rel="icon" type="image/png" href="media/icon.png">
-  <link rel="preload" href="fonts/Metropolis-ExtraLight.otf" as="font" type="font/otf" crossorigin>
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (_) {}</script>
-  <link rel="stylesheet" href="styles/home.css">
-  <script src="script/home.js" defer></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L7QH2NS5H0"></script>
   <script>
@@ -20,94 +9,677 @@
     gtag('js', new Date());
     gtag('config', 'G-L7QH2NS5H0');
   </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="xDNWUvx6Q5EWK5YYSyKvK8DZTmvXhKsGX203Ll-BFFE">
+  <title>Sebastian Koch</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="media/icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ===========================
+       Base theme + typography
+       =========================== */
+    :root {
+      color-scheme: light dark;
+
+      --bg: #ffffff;
+      --fg: #111827;
+      --muted: #374151;
+
+      --card: #ffffff;
+      --border: #e5e7eb;
+
+      --link: #1772d0;
+      --link-visited: var(--link);
+      --link-hover: #f09228;
+
+      --shadow: 0 1px 0 rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+
+      --font: 'Roboto', system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    /* Dark mode variables */
+    body.dark {
+      /* VS Code Dark+ inspired palette */
+      --bg: #1e1e1e;
+      --fg: #d4d4d4;
+      --muted: #9da3a6;
+
+      --card: #252526;
+      --border: #3c3c3c;
+
+      --link: #3794ff;
+      --link-visited: var(--link);
+      --link-hover: #4fc1ff;
+
+      --shadow: 0 1px 0 rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.40);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--fg);
+      background: radial-gradient(1000px 400px at 50% -150px, rgba(23,114,208,0.12), rgba(255,255,255,0)) , var(--bg);
+    }
+
+    /* Links */
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:visited {
+      color: var(--link-visited);
+    }
+    a:focus, a:hover {
+      color: var(--link-hover);
+      text-decoration: none;
+    }
+
+    strong {
+      font-weight: 400;
+    }
+
+    
+
+    /* "Hi!" styling from the original template */
+    .stretch-word {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 200%;
+      vertical-align: bottom;
+      float: left;
+      padding-right: 6px;
+      letter-spacing: 0.02em;
+    }
+/* Legacy custom tags used by the template */
+    heading {
+      display: block;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      margin-bottom: 8px;
+    }
+
+    papertitle {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    name {
+      display: inline-block;
+      font-weight: 400;
+      font-size: 42px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Page wrapper: keep original centered layout but responsive */
+    table.page {
+      width: min(1000px, calc(100% - 28px));
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    /* Subtle “card” look for major blocks without changing centering */
+    table.page > tbody > tr > td > table {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin: 18px 0;
+    }
+
+    
+    /* Section headers should not look like separate cards */
+    table.section-header {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      margin: 14px 0 0 !important;
+    }
+    table.section-header td {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    table.first-after-header {
+      margin-top: 10px !important;
+    }
+
+/* Keep old tables readable on narrow screens */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Section spacing: keep padding but make it consistent */
+    td {
+      color: var(--fg);
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0.55em 0;
+    }
+
+    /* Logo row: keep uniform sizes */
+    td.logo-cell {
+      width: 25%;
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.logo-cell img {
+      max-height: 78px;
+      width: auto;
+      max-width: 100%;
+      display: inline-block;
+    }
+
+    /* Profile image hover cursor (no animations) */
+    .hover-pointer:hover {
+      cursor: pointer;
+    }
+
+
+    /* Clickable profile photo affordance (hover + focus) */
+    .clickable-photo {
+      display: inline-block;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateY(0);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    .clickable-photo img {
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* 1) Lift + subtle ring */
+    .clickable-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      pointer-events: none;
+      box-shadow: 0 0 0 0 rgba(23, 114, 208, 0.0);
+      transition: box-shadow 140ms ease;
+    }
+
+    /* 4) Hover sheen (single sweep, no looping animation) */
+    .clickable-photo::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.0) 35%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.0) 65%
+      );
+      transform: translateX(-60%) rotate(10deg);
+      opacity: 0;
+      transition: opacity 160ms ease, transform 420ms ease;
+    }
+
+    .clickable-photo:hover,
+    .clickable-photo:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .clickable-photo:hover::after,
+    .clickable-photo:focus-visible::after {
+      box-shadow: 0 0 0 2px var(--link);
+    }
+    .clickable-photo:hover::before,
+    .clickable-photo:focus-visible::before {
+      opacity: 1;
+      transform: translateX(60%) rotate(10deg);
+    }
+
+    /* 5) Keyboard focus */
+    .clickable-photo:focus {
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clickable-photo,
+      .clickable-photo::before,
+      .clickable-photo::after {
+        transition: none;
+      }
+    }
+
+    /* Mobile/desktop helpers (kept for your current structure) */
+    @media screen and (max-width: 1000px) {
+      .desktop-only { display: none; }
+      name { font-size: 38px; }
+    }
+    @media screen and (min-width: 1001px) {
+      .mobile-only { display: none; }
+    }
+
+    /* Highlight */
+    span.highlight {
+      background-color: rgba(255, 255, 0, 0.20);
+      padding: 0.05em 0.2em;
+      border-radius: 6px;
+    }
+
+    /* “Fancier but still plain”: nicer list spacing */
+    ul {
+      margin: 0.25em 0 0.25em 1.1em;
+      padding: 0;
+      color: var(--muted);
+    }
+    li {
+      margin: 0.25em 0;
+    }
+
+        /* Theme toggle switch */
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-toggle-input {
+      width: 54px;
+      height: 30px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      position: relative;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .theme-toggle-input::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--fg);
+      transform: translateX(0);
+      transition: transform 120ms ease;
+    }
+
+    .theme-toggle-input::after {
+      content: "🌙";
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      font-size: 16px;
+      line-height: 1;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .theme-toggle-input:checked::before {
+      transform: translateX(24px);
+    }
+
+    .theme-toggle-input:checked::after {
+      content: "☀️";
+      left: 8px;
+      right: auto;
+    }
+
+    .theme-toggle-input:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    /* ===========================
+       Dark-mode image adaptation
+       - Applies to ALL images except those explicitly opted out.
+       - Profile picture should stay unchanged (class="no-dark").
+       - Favicon is unaffected by CSS anyway.
+       =========================== */
+    body.dark img:not(.no-dark) {
+      /* Standard “dark-mode for images” trick: invert + hue rotate + tune */
+      filter: invert(0.92) hue-rotate(180deg) saturate(1.25) brightness(1.05) contrast(1.05);
+    }
+
+    /* Optional: keep paper figures crisp in dark mode */
+    body.dark img:not(.no-dark) {
+      image-rendering: auto;
+    }
+
+    /* Scrollable news block */
+    .news-scroll {
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 10px;
+      border-left: 2px solid #e0e0e0;
+      padding-left: 14px;
+      scrollbar-width: thin;
+    }
+    .news-scroll ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .news-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .news-scroll::-webkit-scrollbar-thumb {
+      background: #c0c0c0;
+      border-radius: 3px;
+    }
+    body.dark .news-scroll {
+      border-left-color: #444;
+    }
+    body.dark .news-scroll::-webkit-scrollbar-thumb {
+      background: #555;
+    }
+  </style>
+
+  <script>
+    // Ensure show-more toggles work even if script/functions.js is missing.
+    function toggleblock(blockId) {
+      var el = document.getElementById(blockId);
+      if (!el) return;
+      el.style.display = (el.style.display === "none" || el.style.display === "") ? "block" : "none";
+    }
+
+    // Profile image randomizer (robust vs. absolute URLs)
+    function changeImage() {
+      var img = document.getElementById('myImage');
+      if (!img) return;
+
+      var imagePaths = [
+        'media/profile.jpg',
+        'media/profile_object.jpeg',
+        'media/profile_masked.png',
+        'https://kochsebastian.com/media/profile.jpg',
+        'https://kochsebastian.com/media/profile_object.jpeg',
+        'https://kochsebastian.com/media/profile_masked.png'
+      ];
+
+      var currentPath = "";
+      try {
+        currentPath = new URL(img.src).pathname;
+      } catch (e) {
+        currentPath = img.src;
+      }
+
+      function sameImage(candidate) {
+        try {
+          return currentPath.endsWith(new URL(candidate, window.location.href).pathname);
+        } catch (e) {
+          return currentPath.endsWith(candidate);
+        }
+      }
+
+      var filtered = imagePaths.filter(function(p) { return !sameImage(p); });
+      if (filtered.length === 0) return;
+
+      var nextSrc = filtered[Math.floor(Math.random() * filtered.length)];
+      img.src = nextSrc;
+    }
+
+    // Dark mode toggle: light default + localStorage override.
+    (function() {
+      var storageKey = "theme";
+      var inputId = "themeToggle";
+
+      function setTheme(mode) {
+        var isDark = (mode === "dark");
+        document.body.classList.toggle("dark", isDark);
+
+        var input = document.getElementById(inputId);
+        if (input) input.checked = isDark;
+      }
+
+      function initTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem(storageKey); } catch (e) {}
+        // Default is LIGHT (no system-preference auto-switching)
+        var mode = (saved === "dark" || saved === "light") ? saved : "light";
+        setTheme(mode);
+      }
+
+      function onToggle(e) {
+        var isDark = !!(e && e.target && e.target.checked);
+        var mode = isDark ? "dark" : "light";
+        try { localStorage.setItem(storageKey, mode); } catch (e) {}
+        setTheme(mode);
+      }
+
+      window.addEventListener("DOMContentLoaded", function() {
+        initTheme();
+        var input = document.getElementById(inputId);
+        if (input) input.addEventListener("change", onToggle);
+        var photo = document.querySelector(".clickable-photo");
+        if (photo) {
+          photo.addEventListener("keydown", function(e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              changeImage();
+            }
+          });
+        }
+      });
+    })();
+  </script>
+
+  <!-- Keep your existing helper script (optional) -->
+  <script src="script/functions.js"></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead shell">
-    <div class="masthead-inner">
-      <a class="wordmark" href="#top" aria-label="Sebastian Koch, back to top">sk<span>.</span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <a class="nav-about" href="#about">About</a><a href="#research">Research</a><a href="#news">News</a><a href="files/cv_latex/cv.pdf">CV ↗</a>
-      </nav>
-      <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
-    </div>
-  </header>
-  <main id="main" class="shell">
-    <section class="hero" aria-labelledby="name">
-      <div class="hero-copy">
-        <div class="eyebrow">Research Scientist · Google, Munich</div>
-        <h1 id="name"><span>Sebastian</span><span class="surname">Koch</span></h1>
-        <p class="hero-summary">My research lies at the intersection of 3D scene understanding and embodied AI. I focus on developing scene representations that go beyond object-centric models by capturing object semantics, interactions, and relationships, with applications in robotics and AR/VR.</p>
-        <div class="social-links"><a href="mailto:kochsebastian98@gmail.com">Email</a>
-<a href="files/cv_latex/cv.pdf">CV</a>
-<a href="https://github.com/kochsebastian">GitHub</a>
-<a href="https://scholar.google.com/citations?user=hX7EOUkAAAAJ&hl=en">Google Scholar</a>
-<a href="https://www.linkedin.com/in/sebastiank0ch/"> LinkedIn</a>
-<a href="https://twitter.com/sebastiank0ch">Twitter</a></div>
-      </div>
-      <figure class="portrait">
-        <button class="portrait-button" aria-label="Change profile picture"><img id="myImage" src="media/profile.jpg" alt="Portrait of Sebastian Koch" width="825" height="1178" fetchpriority="high"></button>
-        <figcaption class="figure-caption"><span>FIG. 01 / SEBASTIAN</span><span>Click for another view ↗</span></figcaption>
-      </figure>
-    </section>
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="section-heading"><span class="section-index">01 /</span><h2 id="about-title">About</h2></div>
-      <div class="about-grid"><p><span class="greeting">Hi!</span>
-          I am a Research Scientist at <a href="https://research.google">Google</a> in Munich, where I work on methods enabling Immersive AI for AndroidXR in the team of <a href="https://federicotombari.github.io/">Federico Tombari</a>. I am also finishing my PhD in computer science at the <a href="https://www.uni-ulm.de/en/">University of Ulm</a>, advised by <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>. During my PhD, I closely collaborated with <a href="https://scholar.google.com/citations?user=dfjN3YAAAAAJ&hl=en">Johanna Wald</a> and Federico Tombari at Google, and I was funded by and collaborated with the <a href="https://www.bosch-ai.com/">Bosch Center for AI</a> during the first three years of my PhD.</p><p>I received my master's degree in computer science from the <a href="https://uni-tuebingen.de/en">University of Tübingen</a>, where I worked on multi-view and symmetry-aware 6D pose estimation under the supervision of <a href="https://www.cvlibs.net/">Andreas Geiger</a> and <a href="https://alr.anthropomatik.kit.edu/21_65.php">Gerhard Neumann</a>, in collaboration with <a href="https://www.bosch-ai.com/">BCAI</a>. Previously, I earned my bachelor's degree in computer science from <a href="https://www.dhbw-stuttgart.de/en">DHBW Stuttgart</a> and gained industry experience through multiple internships at <a href="https://www.bosch.de/en/">Bosch</a> in robotics and autonomous driving perception.</p></div>
-      <div class="affiliations" aria-label="Academic and industry affiliations"><a href="https://www.uni-ulm.de/en/"> <img src="media/uni_ulm_logo.png" alt="Uni Ulm logo"> </a>
-<a href="https://research.google"> <img src="media/Google_2015_logo.png" alt="Google logo" class="no-dark"> </a>
-<a href="https://www.bosch-ai.com/"> <img src="media/bosch_logo.png" alt="Bosch logo" class="no-dark"> </a>
-<a href="https://uni-tuebingen.de/en"> <img src="media/uni_tuebingen_logo.png" alt="Uni Tübingen logo"> </a></div>
-    </section>
-    <section id="news" class="section" aria-labelledby="news-title">
-      <div class="section-heading"><span class="section-index">02 /</span><h2 id="news-title">News</h2></div>
-      <ul class="news-list"><li><span class="news-date">07/2026</span><div class="news-copy">I joined <strong>Google Munich</strong> as a Research Scientist in the team of <a href="https://federicotombari.github.io/">Federico Tombari</a>!</div></li>
-<li><span class="news-date">06/2026</span><div class="news-copy">Our <a href="https://3dscenegraphs.com"><strong>survey on 3D Scene Graphs</strong></a> is finally live &mdash; a year-long effort by the field's core contributors!</div></li>
-<li><span class="news-date">05/2026</span><div class="news-copy">I was named an <a href="https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf">Outstanding Reviewer</a> at <strong>CVPR 2026</strong>!</div></li></ul>
-      <details class="news-archive"><summary>Earlier updates</summary><ul class="news-list"><li><span class="news-date">05/2025</span><div class="news-copy">I am back at Google Zurich for the next 3 months as a research intern.</div></li>
-<li><span class="news-date">05/2025</span><div class="news-copy">I was named an <a href="https://cvpr.thecvf.com/Conferences/2025/ProgramCommittee#all-outstanding-reviewer">Oustanding Reviewer</a> at <strong>CVPR 2025</strong>. Super proud about this!</div></li>
-<li><span class="news-date">05/2025</span><div class="news-copy">I left Bosch Center for AI and joined Google Munich as a Student Researcher for the next 6 months!</div></li>
-<li><span class="news-date">02/2025</span><div class="news-copy">My paper <a href="https://relationfield.github.io"><strong>RelationField</strong></a> got accepted at <strong>CVPR 2025</strong>!</div></li>
-<li><span class="news-date">02/2025</span><div class="news-copy">I gave a talk on Language-driven 3D Scene Graph prediction at the Huawei Munich Research Center <a href="media/Language-driven Scene Understanding-huawai_Feb2025.pdf"> (Slides)</a>.</div></li>
-<li><span class="news-date">04/2024</span><div class="news-copy">I was accepted at the prestigious International Computer Vision Summer School <strong>ICVSS 2024</strong>.</div></li>
-<li><span class="news-date">02/2024</span><div class="news-copy">My paper <a href="https://kochsebastian.com/open3dsg"><strong>Open3DSG</strong></a> got accepted at <strong>CVPR 2024</strong>! I will also present it at the OpenSUN & SG2RL workshop.</div></li>
-<li><span class="news-date">10/2023</span><div class="news-copy">My paper <a href="https://kochsebastian.com/sgrec3d"><strong>SGRec3D</strong></a> got accepted at <strong>WACV 2024</strong>!</div></li>
-<li><span class="news-date">10/2023</span><div class="news-copy">My paper <a href="https://kochsebastian.com/lang3dsg"><strong>Lang3DSG</strong></a> got accepted at <strong>3DV 2024</strong>!</div></li>
-<li><span class="news-date">08/2023</span><div class="news-copy">I got an workshop paper accepted at the <strong>SG2RL workshop</strong> held at <strong>ICCV 2023</strong> in Paris!</div></li>
-<li><span class="news-date">07/2023</span><div class="news-copy">Our follow-up paper to my master's thesis <a href="https://arxiv.org/pdf/2307.00306.pdf"><strong>SyMFM6D</strong></a> has been accepted at <strong>RA-L</strong></div></li>
-<li><span class="news-date">04/2022</span><div class="news-copy">Start of my PhD journey at <a href="https://www.uni-ulm.de/en/">Ulm University</a> & <a href="https://www.bosch-ai.com/">Bosch Research/BCAI</a>.</div></li>
-<li><span class="news-date">03/2022</span><div class="news-copy">I successfully defended my master's thesis on multi-view 6D pose estimation!</div></li></ul></details>
-    </section>
-    <section id="research" class="section research" aria-labelledby="research-title">
-      <div class="section-heading"><span class="section-index">03 /</span><h2 id="research-title">Research</h2><span class="section-note">2022—2026 / 12 works</span></div>
-      <article class="publication" aria-labelledby="paper-1">
-        <span class="paper-number" aria-hidden="true">01</span>
-        <a class="paper-figure" href="https://graphwrit3r.insait.ai/" tabindex="-1" aria-hidden="true"><img src="media/graphwrit3r/thumbnail.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">NeurIPS</span><span class="year">2026</span></div>
-          <h3 id="paper-1"><a href="https://graphwrit3r.insait.ai/">GraphWrit3R: End-to-End 3D Scene Graph Writing</a></h3>
-          <div class="authors"><a href="https://www.linkedin.com/in/luka-milivojevic">Luka Milivojevic</a>,
+
+<body>
+  <div class="theme-toggle" aria-label="Theme">
+    <input id="themeToggle" class="theme-toggle-input" type="checkbox" role="switch" aria-label="Toggle dark mode">
+  </div>
+
+  <table id="page" class="page" border="0" align="center" cellspacing="0" cellpadding="0">
+    <tr>
+    <td>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" class="desktop-only">
+      <tr>
+        <td width="67%" valign="middle">
+        <p align="center">
+          <name>Sebastian Koch</name>
+        </p>
+        <p>
+          <span class="stretch-word">Hi!</span> 
+          I am a Research Scientist at <a href="https://research.google">Google</a> in Munich, where I work on methods enabling Immersive AI for AndroidXR in the team of <a href="https://federicotombari.github.io/">Federico Tombari</a>. I am also finishing my PhD in computer science at the <a href="https://www.uni-ulm.de/en/">University of Ulm</a>, advised by <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>. During my PhD, I closely collaborated with <a href="https://scholar.google.com/citations?user=dfjN3YAAAAAJ&hl=en">Johanna Wald</a> and Federico Tombari at Google, and I was funded by and collaborated with the <a href="https://www.bosch-ai.com/">Bosch Center for AI</a> during the first three years of my PhD.
+        </p>
+
+        <p align="justify">
+          My research lies at the intersection of 3D scene understanding and embodied AI. I focus on developing scene representations that go beyond object-centric models by capturing object semantics, interactions, and relationships, with applications in robotics and AR/VR.
+        </p>
+
+        <p align="justify">
+          I received my master's degree in computer science from the <a href="https://uni-tuebingen.de/en">University of Tübingen</a>, where I worked on multi-view and symmetry-aware 6D pose estimation under the supervision of <a href="https://www.cvlibs.net/">Andreas Geiger</a> and <a href="https://alr.anthropomatik.kit.edu/21_65.php">Gerhard Neumann</a>, in collaboration with <a href="https://www.bosch-ai.com/">BCAI</a>. Previously, I earned my bachelor's degree in computer science from <a href="https://www.dhbw-stuttgart.de/en">DHBW Stuttgart</a> and gained industry experience through multiple internships at <a href="https://www.bosch.de/en/">Bosch</a> in robotics and autonomous driving perception.
+        </p>
+        <p align=center>
+          <a href="mailto:kochsebastian98@gmail.com">Email</a> &nbsp|&nbsp
+          <a href="files/cv_latex/cv.pdf">CV</a> &nbsp|&nbsp
+          <a href="https://github.com/kochsebastian">GitHub</a> &nbsp|&nbsp
+          <a href="https://scholar.google.com/citations?user=hX7EOUkAAAAJ&hl=en">Google Scholar</a> &nbsp|&nbsp
+          <a href="https://www.linkedin.com/in/sebastiank0ch/"> LinkedIn</a>
+          &nbsp|&nbsp
+          <a href="https://twitter.com/sebastiank0ch">Twitter</a>
+        </p>
+        </td>
+        <td width="33%">
+            <span class="clickable-photo" role="button" tabindex="0" aria-label="Change profile picture" onclick="changeImage()">
+              <img id="myImage" class="no-dark" src="media/profile.jpg" width="250" alt="Portrait of Sebastian Koch">
+            </span> 
+        </td>
+      </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" class="mobile-only">
+        <tr>
+          <td width="100%" valign="middle">
+          <p align="center">
+            <name>Sebastian Koch</name>
+          </p>
+          <p align="center">
+            <img id="myImage" class="no-dark" src="media/profile.jpg" width="450" onclick="changeImage()"> 
+          </p>
+          
+         <p>
+          <span class="stretch-word">Hi!</span> 
+          I am a Research Scientist at <a href="https://research.google">Google</a> in Munich, where I work on methods enabling Immersive AI for AndroidXR in the team of <a href="https://federicotombari.github.io/">Federico Tombari</a>. I am also finishing my PhD in computer science at the <a href="https://www.uni-ulm.de/en/">University of Ulm</a>, advised by <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>. During my PhD, I closely collaborated with <a href="https://scholar.google.com/citations?user=dfjN3YAAAAAJ&hl=en">Johanna Wald</a> and Federico Tombari at Google, and I was funded by and collaborated with the <a href="https://www.bosch-ai.com/">Bosch Center for AI</a> during the first three years of my PhD.
+        </p>
+
+        <p align="justify">
+          My research lies at the intersection of 3D scene understanding and embodied AI. I focus on developing scene representations that go beyond object-centric models by capturing object semantics, interactions, and relationships, with applications in robotics and AR/VR.
+        </p>
+
+        <p align="justify">
+          I received my master's degree in computer science from the <a href="https://uni-tuebingen.de/en">University of Tübingen</a>, where I worked on multi-view and symmetry-aware 6D pose estimation under the supervision of <a href="https://www.cvlibs.net/">Andreas Geiger</a> and <a href="https://alr.anthropomatik.kit.edu/21_65.php">Gerhard Neumann</a>, in collaboration with <a href="https://www.bosch-ai.com/">BCAI</a>. Previously, I earned my bachelor's degree in computer science from <a href="https://www.dhbw-stuttgart.de/en">DHBW Stuttgart</a> and gained industry experience through multiple internships at <a href="https://www.bosch.de/en/">Bosch</a> in robotics and autonomous driving perception.
+        </p>
+          <p align=center>
+            <a href="mailto:kochsebastian98@gmail.com">Email</a> &nbsp|&nbsp
+            <a href="files/cv_latex/cv.pdf">CV</a> &nbsp|&nbsp
+            <a href="https://github.com/kochsebastian">GitHub</a> &nbsp|&nbsp
+            <a href="https://scholar.google.com/citations?user=hX7EOUkAAAAJ&hl=en">Google Scholar</a> &nbsp|&nbsp
+            <a href="https://www.linkedin.com/in/sebastiank0ch/"> LinkedIn</a>
+            &nbsp|&nbsp
+            <a href="https://twitter.com/sebastiank0ch">Twitter</a>
+          </p>
+          </td>
+        </tr>
+        </table>
+
+        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+          <tr>
+            <td class="logo-cell">
+              <a href="https://www.uni-ulm.de/en/">
+                <img src="media/uni_ulm_logo.png" alt="Uni Ulm logo">
+              </a>
+            </td>
+            <td class="logo-cell">
+              <a href="https://research.google">
+                <img src="media/Google_2015_logo.png" alt="Google logo" class="no-dark">
+              </a>
+            </td>
+            <td class="logo-cell">
+              <a href="https://www.bosch-ai.com/">
+                <img src="media/bosch_logo.png" alt="Bosch logo" class="no-dark">
+              </a>
+            </td>
+            <td class="logo-cell">
+              <a href="https://uni-tuebingen.de/en">
+                <img src="media/uni_tuebingen_logo.png" alt="Uni Tübingen logo">
+              </a>
+            </td>
+          </tr>
+        </table>
+
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
+      <tr>
+        <td>
+          <heading>News</heading>
+            <div class="news-scroll">
+              <ul>
+                <li><strong>07/2026</strong> I joined <strong>Google Munich</strong> as a Research Scientist in the team of <a href="https://federicotombari.github.io/">Federico Tombari</a>!</li>
+                <li><strong>06/2026</strong> Our <a href="https://3dscenegraphs.com"><strong>survey on 3D Scene Graphs</strong></a> is finally live &mdash; a year-long effort by the field's core contributors!</li>
+                <li><strong>05/2026</strong> I was named an <a href="https://media.eventhosts.cc/Conferences/CVPR2026/CVPR_main_conf_2026_15.pdf">Outstanding Reviewer</a> at <strong>CVPR 2026</strong>!</li>
+                <li><strong>05/2025</strong> I am back at Google Zurich for the next 3 months as a research intern.</li>
+                <li><strong>05/2025</strong> I was named an <a href="https://cvpr.thecvf.com/Conferences/2025/ProgramCommittee#all-outstanding-reviewer">Oustanding Reviewer</a> at <strong>CVPR 2025</strong>. Super proud about this!</li>
+                <li><strong>05/2025</strong> I left Bosch Center for AI and joined Google Munich as a Student Researcher for the next 6 months!</li>
+                <li><strong>02/2025</strong> My paper <a href="https://relationfield.github.io"><strong>RelationField</strong></a> got accepted at <strong>CVPR 2025</strong>! </li>
+                <li><strong>02/2025</strong> I gave a talk on Language-driven 3D Scene Graph prediction at the Huawei Munich Research Center <a href="media/Language-driven Scene Understanding-huawai_Feb2025.pdf"> (Slides)</a>.</li>
+                <li><strong>04/2024</strong> I was accepted at the prestigious International Computer Vision Summer School <strong>ICVSS 2024</strong>.</li>
+                <li><strong>02/2024</strong> My paper <a href="https://kochsebastian.com/open3dsg"><strong>Open3DSG</strong></a> got accepted at <strong>CVPR 2024</strong>! I will also present it at the OpenSUN & SG2RL workshop.</li>
+                <li><strong>10/2023</strong> My paper <a href="https://kochsebastian.com/sgrec3d"><strong>SGRec3D</strong></a> got accepted at <strong>WACV 2024</strong>! </li>
+                <li><strong>10/2023</strong> My paper <a href="https://kochsebastian.com/lang3dsg"><strong>Lang3DSG</strong></a> got accepted at <strong>3DV 2024</strong>! </li>
+                <li><strong>08/2023</strong> I got an workshop paper accepted at the <strong>SG2RL workshop</strong> held at <strong>ICCV 2023</strong> in Paris!</li>
+                <li><strong>07/2023</strong> Our follow-up paper to my master's thesis <a href="https://arxiv.org/pdf/2307.00306.pdf"><strong>SyMFM6D</strong></a> has been accepted at <strong>RA-L</strong></li>
+                <li><strong>04/2022</strong> Start of my PhD journey at <a href="https://www.uni-ulm.de/en/">Ulm University</a> & <a href="https://www.bosch-ai.com/">Bosch Research/BCAI</a>. </li>
+                <li><strong>03/2022</strong> I successfully defended my master's thesis on multi-view 6D pose estimation!</li>
+              </ul>
+            </div>
+        </td>
+      </tr>
+      </table>
+      <table class="section-header" width="100%" align="center" border="0" cellspacing="0" cellpadding="12" >
+        <tr>
+          <td width="100%" valign="middle">
+            <heading>Research</heading>
+          </td>
+        </tr>
+      </table>
+      <table class="first-after-header" width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src="media/graphwrit3r/thumbnail.png" alt="GraphWrit3R predicts a 3D scene graph for a living room" width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://graphwrit3r.insait.ai/">
+                <papertitle>
+                  GraphWrit3R: End-to-End 3D Scene Graph Writing
+                </papertitle>
+              </a>
+          <br>
+              <a href="https://www.linkedin.com/in/luka-milivojevic">Luka Milivojevic</a>,
               <a href="https://nikolapopovic.com">Nikola Popovic</a>,
               <a href="https://sayands.github.io/">Sayan Deb Sarkar</a>,
               <strong>Sebastian Koch</strong>,
               <a href="https://ir0.github.io/">Iro Armeni</a>,
               <a href="https://insait.ai/prof-luc-van-gool/">Luc Van Gool</a>,
-              <a href="https://insait.ai/dr-danda-paudel/">Danda Pani Paudel</a></div>
-          <div class="paper-venue"><em> Advances in Neural Information Processing Systems (<strong>NeurIPS</strong>) </em>, 2026</div>
-          <p class="paper-description">End-to-end generation of 3D scene graphs from point clouds, Gaussian splats, or both, with open-vocabulary querying.</p>
-          <div class="paper-links"><a href="https://arxiv.org/abs/2609.31595">paper</a>
-<a href="https://graphwrit3r.insait.ai/">project page</a>
-<a href="https://github.com/insait-institute/GraphWrit3R">code</a>
-<a href="bib/milivojevic2026graphwrit3r.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-2">
-        <span class="paper-number" aria-hidden="true">02</span>
-        <a class="paper-figure" href="https://3dscenegraphs.com" tabindex="-1" aria-hidden="true"><img src="media/3dsg_survey.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">Preprint</span><span class="year">2026</span></div>
-          <h3 id="paper-2"><a href="https://3dscenegraphs.com">3D Scene Graphs: Open Challenges and Future Directions</a></h3>
-          <div class="authors"><a href="https://dennisrotondi.com/">Dennis Rotondi</a>,
+              <a href="https://insait.ai/dr-danda-paudel/">Danda Pani Paudel</a>
+          <br>
+          <em> Advances in Neural Information Processing Systems (<strong>NeurIPS</strong>) </em>, 2026
+            <br>
+            <a href="https://arxiv.org/abs/2609.31595">paper</a> |
+             <a href="https://graphwrit3r.insait.ai/">project page</a> |
+             <a href="https://github.com/insait-institute/GraphWrit3R">code</a> |
+             <a href="bib/milivojevic2026graphwrit3r.bib">bibtex</a>
+            <p></p>
+            End-to-end generation of 3D scene graphs from point clouds, Gaussian splats, or both, with open-vocabulary querying.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/3dsg_survey.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://3dscenegraphs.com">
+                <papertitle>
+                  3D Scene Graphs: Open Challenges and Future Directions
+                </papertitle>
+              </a>
+          <br>
+              <a href="https://dennisrotondi.com/">Dennis Rotondi</a>,
               <a href="https://fra-tsuna.github.io/website/">Francesco Argenziano</a>,
               <strong>Sebastian Koch</strong>,
               <a href="https://scholar.google.com/citations?user=8-FI_t0AAAAJ&hl=en">Nathan Hughes</a>,
@@ -119,201 +691,341 @@
               <a href="https://liampaull.ca/">Liam Paull</a>,
               <a href="https://federicotombari.github.io/">Federico Tombari</a>,
               <a href="https://lucacarlone.mit.edu/">Luca Carlone</a>,
-              <a href="https://www.ki.uni-stuttgart.de/departments/sir/">Kai O. Arras</a></div>
-          <div class="paper-venue"><em> arXiv preprint </em>, 2026</div>
-          <p class="paper-description">A comprehensive survey of 3D Scene Graphs, covering generation and applications across scene understanding, navigation, manipulation, and planning.</p>
-          <div class="paper-links"><a href="https://arxiv.org/abs/2606.19383">paper</a>
-<a href="https://3dscenegraphs.com"> project page</a>
-<a href="https://github.com/DennisRotondi/awesome-3D-scene-graphs">awesome list</a>
-<a href="bib/rotondi2026scenegraphs.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-3">
-        <span class="paper-number" aria-hidden="true">03</span>
-        <a class="paper-figure" href="https://unite-page.github.io/" tabindex="-1" aria-hidden="true"><img src="media/unite/unite_teaser.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">TMLR</span><span class="year">2026</span></div>
-          <h3 id="paper-3"><a href="https://unite-page.github.io/">Unified Semantic Transformer for 3D Scene Understanding</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong>,
+              <a href="https://www.ki.uni-stuttgart.de/departments/sir/">Kai O. Arras</a>
+          <br>
+          <em> arXiv preprint </em>, 2026
+            <br>
+            <a href="https://arxiv.org/abs/2606.19383">paper</a> |
+             <a href="https://3dscenegraphs.com"> project page</a> |
+             <a href="https://github.com/DennisRotondi/awesome-3D-scene-graphs">awesome list</a> |
+             <a href="bib/rotondi2026scenegraphs.bib">bibtex</a>
+            <p></p>
+            A comprehensive survey of 3D Scene Graphs, covering generation and applications across scene understanding, navigation, manipulation, and planning.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/unite/unite_teaser.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://unite-page.github.io/">
+                <papertitle>
+                  Unified Semantic Transformer for 3D Scene Understanding
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
               <a href="https://scholar.google.com/citations?user=dfjN3YAAAAAJ&hl=en&oi=ao"> Johanna Wald</a>,
               <a href="https://muskie82.github.io/">Hidenobu Matsuki</a>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>,
-
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>, 
+              <br>
               <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>,
-              <a href="https://federicotombari.github.io/">Federico Tombari</a></div>
-          <div class="paper-venue"><em> Transactions on Machine Learning Research (<strong>TMLR</strong>) </em>, 2026</div>
-          <p class="paper-description">A single feed-forward model that unifies multiple 3D semantic tasks from RGB input.</p>
-          <div class="paper-links"><a href="https://arxiv.org/abs/2512.14364">paper</a>
-<a href="https://openreview.net/forum?id=eB7oHCJzud">openreview</a>
-<a href="https://unite-page.github.io/"> project page</a>
-<a href="bib/koch2025unite.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-4">
-        <span class="paper-number" aria-hidden="true">04</span>
-        <a class="paper-figure" href="https://lisaweijler.github.io/openhype-projectpage/" tabindex="-1" aria-hidden="true"><img src="media/openhype.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">NeurIPS</span><span class="year">2025</span></div>
-          <h3 id="paper-4"><a href="https://lisaweijler.github.io/openhype-projectpage/">OpenHype: Hyperbolic Embeddings for Hierarchical Open-Vocabulary Radiance Fields</a></h3>
-          <div class="authors"><a href="https://lisaweijler.github.io/">Lisa Weijler</a>,
-              <strong>Sebastian Koch</strong>,
+              <a href="https://federicotombari.github.io/">Federico Tombari</a>
+          <br>
+          <em> Transactions on Machine Learning Research (<strong>TMLR</strong>) </em>, 2026
+            <br>
+            <a href="https://arxiv.org/abs/2512.14364">paper</a> |
+             <a href="https://openreview.net/forum?id=eB7oHCJzud">openreview</a> |
+             <a href="https://unite-page.github.io/"> project page</a> |
+             <a href="bib/koch2025unite.bib">bibtex</a>
+            <p></p>
+            A single feed-forward model that unifies multiple 3D semantic tasks from RGB input.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/openhype.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://lisaweijler.github.io/openhype-projectpage/">
+                <papertitle>
+                  OpenHype: Hyperbolic Embeddings for Hierarchical Open-Vocabulary Radiance Fields
+                </papertitle>
+              </a>
+          <br>
+          <a href="https://lisaweijler.github.io/">Lisa Weijler</a>,
+              <strong>Sebastian Koch</strong>, 
               <a href="https://fabiopoiesi.github.io/">Fabio Poiesi</a>,
               <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a></div>
-          <div class="paper-venue"><em> Advances in Neural Information Processing Systems (<strong>NeurIPS</strong>) </em>, 2025</div>
-          <p class="paper-description">Radiance fields with hyperbolic open-vocabulary features enabling reasoning over object hierarchies.</p>
-          <div class="paper-links"><a href="https://lisaweijler.github.io/openhype-projectpage/static/images/OpenHype.pdf">paper</a>
-<a href="https://lisaweijler.github.io/openhype-projectpage/"> project page</a>
-<a href="bib/weijler2025openhype.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-5">
-        <span class="paper-number" aria-hidden="true">05</span>
-        <a class="paper-figure" href="https://relationfield.github.io" tabindex="-1" aria-hidden="true"><img src="media/relationfield/relationfield_teaser.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">CVPR</span><span class="year">2025</span></div>
-          <h3 id="paper-5"><a href="https://relationfield.github.io">RelationField: Relate Anything in Radiance Fields</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong>,
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>
+          <br>
+          <em> Advances in Neural Information Processing Systems (<strong>NeurIPS</strong>) </em>, 2025
+            <br>
+            <a href="https://lisaweijler.github.io/openhype-projectpage/static/images/OpenHype.pdf">paper</a> |
+             <a href="https://lisaweijler.github.io/openhype-projectpage/"> project page</a> |
+             <a href="bib/weijler2025openhype.bib">bibtex</a>
+            <p></p>
+            Radiance fields with hyperbolic open-vocabulary features enabling reasoning over object hierarchies.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/relationfield/relationfield_teaser.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://relationfield.github.io">
+                <papertitle>
+                  RelationField: Relate Anything in Radiance Fields
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
               <a href="https://scholar.google.com/citations?user=dfjN3YAAAAAJ&hl=en&oi=ao"> Johanna Wald</a>,
               <a href="https://scholar.google.com/citations?hl=en&user=k4m1c6EAAAAJ">Mirco Colosi</a>,
               <a href="https://scholar.google.com/citations?user=U3KSTwkAAAAJ&hl=en"> Narunas Vaskevicius</a>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>,
-              <a href="https://federicotombari.github.io/">Federico Tombari</a>,
-              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a></div>
-          <div class="paper-venue"><em> IEEE / CVF Computer Vision and Pattern Recognition Conference (<strong>CVPR</strong>) </em>, 2025</div>
-          <p class="paper-description">Open-Vocabulary 3D Relationships in Radiance Fields, learned solely from 2D image supervision.</p>
-          <div class="paper-links"><a href="media/relationfield/relationfield_arxiv.pdf">paper</a>
-<a href="https://relationfield.github.io"> project page</a>
-<a href="https://github.com/boschresearch/RelationField">code</a>
-<a href="bib/koch2025relationfield.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-6">
-        <span class="paper-number" aria-hidden="true">06</span>
-        <a class="paper-figure" href="https://delta-llm.github.io/" tabindex="-1" aria-hidden="true"><img src="media/delta/sg_allensville.drawio.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">ICRA</span><span class="year">2025</span></div>
-          <h3 id="paper-6"><a href="https://delta-llm.github.io/">DELTA: Decomposed Efficient Long-Term Robot Task Planning using Large Language Models</a></h3>
-          <div class="authors"><a href="https://scholar.google.com/citations?user=dAfwuBQAAAAJ&hl=en"> Yuchen Liu</a>,
-              <a href="https://palmieri.github.io/">Luigi Palmieri</a>,
-              <strong>Sebastian Koch</strong>,
-              <a href="https://scholar.google.com/citations?user=RN7G80gAAAAJ&hl=en"> Ilche Georgievski</a>,
-              <a href="https://scholar.google.com/citations?user=XvRUyU4AAAAJ&hl=en">Marco Aiello</a></div>
-          <div class="paper-venue"><em> IEEE International Conference on Robotics & Automation (<strong>ICRA</strong>) </em>, 2025</div>
-          <p class="paper-description">Long-term robot task planning with 3D Scene Graphs and LLMs.</p>
-          <div class="paper-links"><a href="https://arxiv.org/pdf/2404.03275">paper</a>
-<a href="https://delta-llm.github.io/"> project page</a>
-<a href="media/delta/liu2025delta.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-7">
-        <span class="paper-number" aria-hidden="true">07</span>
-        <a class="paper-figure" href="https://kochsebastian.com/open3dsg" tabindex="-1" aria-hidden="true"><img src="media/open3dsg/teaser.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">CVPR</span><span class="year">2024</span></div>
-          <h3 id="paper-7"><a href="https://kochsebastian.com/open3dsg">Open3DSG: Open-Vocabulary 3D Scene Graphs from Point Clouds with Queryable Objects and Open-Set Relationships</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong>,
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>, 
+              <a href="https://federicotombari.github.io/">Federico Tombari</a>, 
+              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>
+          <br>
+          <em> IEEE / CVF Computer Vision and Pattern Recognition Conference (<strong>CVPR</strong>) </em>, 2025
+            <br>
+            <a href="media/relationfield/relationfield_arxiv.pdf">paper</a> |
+             <a href="https://relationfield.github.io"> project page</a> |
+             <a href="https://github.com/boschresearch/RelationField">code</a> |
+             <a href="bib/koch2025relationfield.bib">bibtex</a>
+            <p></p>
+            Open-Vocabulary 3D Relationships in Radiance Fields, learned solely from 2D image supervision.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/delta/sg_allensville.drawio.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://delta-llm.github.io/">
+                <papertitle>
+                  DELTA: Decomposed Efficient Long-Term Robot Task Planning using Large Language Models
+                </papertitle>
+              </a>
+          <br>
+              <a href="https://scholar.google.com/citations?user=dAfwuBQAAAAJ&hl=en"> Yuchen Liu</a>,
+              <a href="https://palmieri.github.io/">Luigi Palmieri</a>,    
+              <strong>Sebastian Koch</strong>, 
+              <a href="https://scholar.google.com/citations?user=RN7G80gAAAAJ&hl=en"> Ilche Georgievski</a>, 
+              <a href="https://scholar.google.com/citations?user=XvRUyU4AAAAJ&hl=en">Marco Aiello</a>
+          <br>
+          <em> IEEE International Conference on Robotics & Automation (<strong>ICRA</strong>) </em>, 2025
+            <br>
+            <a href="https://arxiv.org/pdf/2404.03275">paper</a> |
+             <a href="https://delta-llm.github.io/"> project page</a> |
+            <a href="media/delta/liu2025delta.bib">bibtex</a>
+            <p></p>
+            Long-term robot task planning with 3D Scene Graphs and LLMs.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/open3dsg/teaser.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://kochsebastian.com/open3dsg">
+                <papertitle>
+                  Open3DSG: Open-Vocabulary 3D Scene Graphs from Point Clouds <br>with Queryable Objects and Open-Set Relationships
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
               <a href="https://scholar.google.com/citations?user=U3KSTwkAAAAJ&hl=en"> Narunas Vaskevicius</a>,
               <a href="https://scholar.google.com/citations?hl=en&user=k4m1c6EAAAAJ&view_op=list_works&sortby=pubdate">Mirco Colosi</a>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>,
-              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a></div>
-          <div class="paper-venue"><em> IEEE / CVF Computer Vision and Pattern Recognition Conference (<strong>CVPR</strong>) </em>, 2024</div>
-          <p class="paper-description">The first open-vocabulary 3D scene graph method with open-world relationships.</p>
-          <div class="paper-links"><a href="media/open3dsg/open3dsg_camera.pdf">paper</a>
-<a href="https://kochsebastian.com/open3dsg"> project page</a>
-<a href="media/open3dsg/open3dsg_poster.pdf">poster</a>
-<a href="https://github.com/boschresearch/Open3DSG">code</a>
-<a href="https://youtu.be/1DL8R_ZfpLw?si=XlajcJEsFngUXDgI">video</a>
-<a href="bib/koch2024open3dsg.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-8">
-        <span class="paper-number" aria-hidden="true">08</span>
-        <a class="paper-figure" href="https://kochsebastian.com/lang3dsg" tabindex="-1" aria-hidden="true"><img src="media/lang3dsg/teaser.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">3DV</span><span class="year">2024</span></div>
-          <h3 id="paper-8"><a href="https://kochsebastian.com/lang3dsg">Lang3DSG: Language-based contrastive pre-training for 3D Scene Graph prediction</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>,
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>, 
+              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>
+          <br>
+          <em> IEEE / CVF Computer Vision and Pattern Recognition Conference (<strong>CVPR</strong>) </em>, 2024
+            <br>
+            <a href="media/open3dsg/open3dsg_camera.pdf">paper</a> |
+             <a href="https://kochsebastian.com/open3dsg"> project page</a> |
+             <a href="media/open3dsg/open3dsg_poster.pdf">poster</a> |
+             <a href="https://github.com/boschresearch/Open3DSG">code</a> |
+             <a href="https://youtu.be/1DL8R_ZfpLw?si=XlajcJEsFngUXDgI">video</a> |
+            <a href="bib/koch2024open3dsg.bib">bibtex</a>
+            <p></p>
+            The first open-vocabulary 3D scene graph method with open-world relationships.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img halign="center" src='media/lang3dsg/teaser.png' width="100%">
+          </div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://kochsebastian.com/lang3dsg">
+                <papertitle>
+                  Lang3DSG: Language-based contrastive pre-training for 3D Scene Graph prediction
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>, 
               <a href="https://scholar.google.com/citations?user=U3KSTwkAAAAJ&hl=en"> Narunas Vaskevicius</a>,
               <a href="https://scholar.google.com/citations?hl=en&user=k4m1c6EAAAAJ&view_op=list_works&sortby=pubdate">Mirco Colosi</a>,
-              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a></div>
-          <div class="paper-venue"><em>International Conference on 3D Vision (<strong>3DV</strong>)</em>, 2024</div>
-          <p class="paper-description">Language and 3D scene graph alignment using contrastive pre-training.</p>
-          <div class="paper-links"><a href="files/Koch2024Lang3DSG.pdf">paper</a>
-<a href="https://kochsebastian.com/lang3dsg">project page</a>
-<a href="media/lang3dsg/3dv2024-1163.pdf">poster</a>
-<a href="bib/koch2024lang3dsg.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-9">
-        <span class="paper-number" aria-hidden="true">09</span>
-        <a class="paper-figure" href="https://kochsebastian.com/sgrec3d" tabindex="-1" aria-hidden="true"><img src="media/auto3dsg_preview.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">WACV</span><span class="year">2024</span></div>
-          <h3 id="paper-9"><a href="https://kochsebastian.com/sgrec3d">SGRec3D: Self-Supervised 3D Scene Graph Learning via Object-Level Scene Reconstruction</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong>,
-              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>,
+              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>
+          <br>
+          <em>International Conference on 3D Vision (<strong>3DV</strong>)</em>, 2024
+            <br>
+            <a href="files/Koch2024Lang3DSG.pdf">paper</a> |
+            <a href="https://kochsebastian.com/lang3dsg">project page</a> |
+            <a href="media/lang3dsg/3dv2024-1163.pdf">poster</a> |
+            <!-- <a href="link">video</a> | -->
+            <a href="bib/koch2024lang3dsg.bib">bibtex</a>
+            <p></p>
+            Language and 3D scene graph alignment using contrastive pre-training.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="">
+            <img src='media/auto3dsg_preview.png' width="100%"></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://kochsebastian.com/sgrec3d">
+                <papertitle>
+                  SGRec3D: Self-Supervised 3D Scene Graph Learning via Object-Level Scene Reconstruction
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
+              <a href="https://phermosilla.github.io/">Pedro Hermosilla</a>, 
               <a href="https://scholar.google.com/citations?user=U3KSTwkAAAAJ&hl=en"> Narunas Vaskevicius</a>,
               <a href="https://scholar.google.com/citations?hl=en&user=k4m1c6EAAAAJ&view_op=list_works&sortby=pubdate">Mirco Colosi</a>,
-              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a></div>
-          <div class="paper-venue"><em>IEEE Winter Conference on Applications of Computer Vision (<strong>WACV</strong>)</em>, 2024</div>
-          <p class="paper-description">A label-efficient method to predict 3D semantic scene graphs for indoor environments.</p>
-          <div class="paper-links"><a href="files/Koch_SGRec3D_WACV2024.pdf">paper</a>
-<a href="https://kochsebastian.com/sgrec3d">project page</a>
-<a href="media/sgrec3d/wacv2024-1163.pdf">poster</a>
-<a href="https://youtu.be/YB4n_vi0RoE">video</a>
-<a href="bib/koch2024sgrec3d.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-10">
-        <span class="paper-number" aria-hidden="true">10</span>
-        <a class="paper-figure" href="https://arxiv.org/pdf/2307.00306.pdf" tabindex="-1" aria-hidden="true"><img src="media/SyMFM6D_eyecatcher.jpg" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">RA-L</span><span class="year">2023</span></div>
-          <h3 id="paper-10"><a href="https://arxiv.org/pdf/2307.00306.pdf">SyMFM6D: Symmetry-aware Multi-directional Fusion for Multi-View 6D Object Pose Estimation</a></h3>
-          <div class="authors"><a href="https://alr.anthropomatik.kit.edu/21_114.php">Fabian Duffhauß</a>,
-              <strong>Sebastian Koch</strong>,
-              <a href="https://www.bosch-ai.com/research/researcher-pages/t_overviewpage_129.html">Hanna Ziesche</a>,
+              <a href="https://viscom.uni-ulm.de/members/timo-ropinski/">Timo Ropinski</a>
+          <br>
+          <em>IEEE Winter Conference on Applications of Computer Vision (<strong>WACV</strong>)</em>, 2024
+            <br>
+            <a href="files/Koch_SGRec3D_WACV2024.pdf">paper</a> |
+            <a href="https://kochsebastian.com/sgrec3d">project page</a> |
+            <a href="media/sgrec3d/wacv2024-1163.pdf">poster</a> |
+            <a href="https://youtu.be/YB4n_vi0RoE">video</a> |
+            <a href="bib/koch2024sgrec3d.bib">bibtex</a>
+            <p></p>
+            A label-efficient method to predict 3D semantic scene graphs for indoor environments.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="" align="center">
+            <img hallign="middle" src='media/SyMFM6D_eyecatcher.jpg' width="95%" ></div>
+          </td>
+          <td valign="middle" width="100%">
+              <a href="https://arxiv.org/pdf/2307.00306.pdf">
+                <papertitle>
+                  SyMFM6D: Symmetry-aware Multi-directional Fusion for Multi-View 6D Object Pose Estimation
+                </papertitle>
+              </a>
+          <br>
+              <a href="https://alr.anthropomatik.kit.edu/21_114.php">Fabian Duffhauß</a>, 
+              <strong>Sebastian Koch</strong>, 
+              <a href="https://www.bosch-ai.com/research/researcher-pages/t_overviewpage_129.html">Hanna Ziesche</a>, 
               <a href="https://scholar.google.com/citations?user=xk1gsM8AAAAJ&hl=en">Ngo Anh Vien</a>,
-              <a href="https://alr.anthropomatik.kit.edu/21_65.php">Gerhard Neumann</a></div>
-          <div class="paper-venue"><em>IEEE Robotics and Automation Letter (<strong>RA-L</strong>)</em>, 2023 & International Conference on Robotics and Automation (<strong>ICRA</strong>) 2024</div>
-          <p class="paper-description">A 6D pose estimation approach utilizing multiple viewpoints and considering object symmetries.</p>
-          <div class="paper-links"><a href="https://arxiv.org/abs/2307.00306">paper</a>
-<a href="https://github.com/boschresearch/SyMFM6D">code</a>
-<a href="bib/duffhauss2023symfm6d.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-11">
-        <span class="paper-number" aria-hidden="true">11</span>
-        <a class="paper-figure" href="https://arxiv.org/pdf/2307.00306.pdf" tabindex="-1" aria-hidden="true"><img src="media/ycb_pose.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">M.Sc. Thesis</span><span class="year">2022</span></div>
-          <h3 id="paper-11"><a href="https://arxiv.org/pdf/2307.00306.pdf">Multi-View RGB-D Fusion for 6D Pose Estimation</a></h3>
-          <div class="authors"><strong>Sebastian Koch</strong></div>
-          <div class="paper-venue"><em>M.Sc. Thesis, University of Tübingen</em>, 2022</div>
+              <a href="https://alr.anthropomatik.kit.edu/21_65.php">Gerhard Neumann</a>
+          <br>
+          <em>IEEE Robotics and Automation Letter (<strong>RA-L</strong>)</em>, 2023 & International Conference on Robotics and Automation (<strong>ICRA</strong>) 2024
+            <br>
+            <a href="https://arxiv.org/abs/2307.00306">paper</a> |
+            <!-- <a href="link">project page</a> | -->
+            <!-- <a href="link">video</a> | -->
+            <a href="https://github.com/boschresearch/SyMFM6D">code</a> |
+            <a href="bib/duffhauss2023symfm6d.bib">bibtex</a>
+            <p></p>
+            A 6D pose estimation approach utilizing multiple viewpoints and considering object symmetries.
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="" align="center">
+            <img halign="middle" src='media/ycb_pose.png' width="80%"></div>
+          </td>
+          
+          <td valign="middle" width="100%">
+              <a href="https://arxiv.org/pdf/2307.00306.pdf">
+                <papertitle>
+                  Multi-View RGB-D Fusion for 6D Pose Estimation
+                </papertitle>
+              </a>
+          <br>
+              <strong>Sebastian Koch</strong>, 
+          <br>
+          <em>M.Sc. Thesis, University of Tübingen</em>, 2022
+            <br>
+            <a href="media/MasterThesis.pdf">thesis</a> |
+            <!-- <a href="link">project page</a> | -->
+            <!-- <a href="link">video</a> | -->
+            <a href="media/FinalMasterThesisPresentation.pdf">slides</a> |
+            <a href="bib/msc.bib">bibtex</a>
+            <p></p>
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr>
+          <td width="25%">
+            <div class="" align="center">
+            <img src='media/preview_drone.png' width="80%"></div>
+          </td>
+          
+          <td valign="middle" width="100%">
+              <a href="https://www.mdpi.com/2072-4292/14/21/5508">
+                <papertitle>
+                  Comprehensive Analysis of the Object Detection Pipeline on UAVs
+                </papertitle>
+              </a>
+          <br>
+          <a href="https://scholar.google.com/citations?user=4XOjpZ8AAAAJ&hl=en">Leon Amadeus Varga</a>, <strong>Sebastian Koch</strong>, <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/kognitive-systeme/the-chair/staff/prof-dr-andreas-zell/">Andreas Zell</a>, 
+          <br>
+          <em>Remote Sensing</em>, 2022
+            <br>
+            <a href="https://www.mdpi.com/2072-4292/14/21/5508">paper</a> |
+            <a href="https://github.com/cogsys-tuebingen/cp_eval">code</a> |
+            <a href="bib/varga2022comprehensive.bib">bibtex</a>
+            <p></p>
+            <p></p>
+          </td>
+        </tr>
+      </table>
+      <!-- <table>
+        <a href="javascript:toggleblock(&#39;projects&#39;)">---- More ----</a>
+              <div id="projects" style="display: none;">
+                <strong>03/2022</strong> I successfully defended my master's thesis on multi-view 6D pose estimation!
+            </div>
+      </table> -->
+      
+    </td>
+    </tr>
+    
+  </table>
 
-          <div class="paper-links"><a href="media/MasterThesis.pdf">thesis</a>
-<a href="media/FinalMasterThesisPresentation.pdf">slides</a>
-<a href="bib/msc.bib">bibtex</a></div>
-        </div>
-      </article>
-<article class="publication" aria-labelledby="paper-12">
-        <span class="paper-number" aria-hidden="true">12</span>
-        <a class="paper-figure" href="https://www.mdpi.com/2072-4292/14/21/5508" tabindex="-1" aria-hidden="true"><img src="media/preview_drone.png" alt="" loading="lazy" decoding="async"></a>
-        <div class="paper-body">
-          <div class="paper-meta"><span class="venue-short">Remote Sensing</span><span class="year">2022</span></div>
-          <h3 id="paper-12"><a href="https://www.mdpi.com/2072-4292/14/21/5508">Comprehensive Analysis of the Object Detection Pipeline on UAVs</a></h3>
-          <div class="authors"><a href="https://scholar.google.com/citations?user=4XOjpZ8AAAAJ&hl=en">Leon Amadeus Varga</a>, <strong>Sebastian Koch</strong>, <a href="https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/kognitive-systeme/the-chair/staff/prof-dr-andreas-zell/">Andreas Zell</a></div>
-          <div class="paper-venue"><em>Remote Sensing</em>, 2022</div>
-
-          <div class="paper-links"><a href="https://www.mdpi.com/2072-4292/14/21/5508">paper</a>
-<a href="https://github.com/cogsys-tuebingen/cp_eval">code</a>
-<a href="bib/varga2022comprehensive.bib">bibtex</a></div>
-        </div>
-      </article>
-    </section>
-    <footer class="footer"><span>Sebastian Koch</span><a href="#top">Back to top ↑</a></footer>
-  </main>
 </body>
 </html>
